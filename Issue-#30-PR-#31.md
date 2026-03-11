@@ -102,6 +102,7 @@ if err := fn(w, r); err != nil {
 * централизовать обработку ошибок
 
 ## 4. Новый API response формат
+### Унификация API ответа
 Добавлен файл:
 ```
 resources/api_response.go
@@ -112,7 +113,13 @@ type APIResponse struct {
     Data    interface{} `json:"data,omitempty"`
     Error   string      `json:"error,omitempty"`
 }
+
 ```
+Плюсы
+- единый API формат
+- проще для frontend
+- легче добавлять metadata
+
 ### Это стандартный REST response формат
 ```json
 {
