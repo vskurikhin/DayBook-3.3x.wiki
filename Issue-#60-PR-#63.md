@@ -1,8 +1,60 @@
 # 🔥 Главное изменение (архитектура)
 
-## 1. Выделен слой model
+## 🧩 1. DI (wire) — улучшение архитектуры
+### Что изменилось
+Добавлены новые зависимости:
+```go
+wire.Bind(new(actions.TxDelayer), new(*actions.TransactionDelayer))
+wire.Bind(new(creds.CredentialsFactoryV2), new(*creds.CredentialsMethodFactoryV2))
+```
+И их конструкторы:
+```go
+actions.NewTransactionDelayer
+creds.NewCredentialsMethodFactory
+```
+### 👍 Плюсы
+- Вынесена логика транзакций в отдельный компонент (TxDelayer)
+- Вынесена генерация credentials в фабрику (CredentialsFactoryV2)
+- Улучшение DI и тестируемости
+- Уход от "божественного сервиса"
+
+## 🔄 Вынесение transaction logic в actions
+Что изменилось
+Было: `services/a_defer_transaction.go`
+Стало: `actions/transaction_delayer.go`
+Добавлено:
+```go
+type TxDelayer interface {
+	Defer(ctx context.Context, tx pgx.Tx, err error)
+}
+```
+👍 Плюсы
+* Чёткое разделение ответственности:
+  - services → бизнес-логика
+  - actions → инфраструктура
+* Улучшение SRP (Single Responsibility Principle)
+* Упрощение мокирования
+
+##  Выделен слой model
 Ты вынес доменные структуры из services в: `services/model`
 
+## Переход services → model
+Что изменилось
+
+Во всех ресурсах:
+```go
+services.Login → model.Login
+services.Credentials → model.Credentials
+```
+### 👍 Плюсы
+* Чистая архитектура
+* Разделение:
+  - services → логика
+  - model → данные
+### ⚠️ Замечания
+* Большой рефакторинг → риск регрессий
+* Нужно убедиться:
+  - DTO ↔ model корректно маппятся
 
 # 🧱 Новые ключевые модели
 
