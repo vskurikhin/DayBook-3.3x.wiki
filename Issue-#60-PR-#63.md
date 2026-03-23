@@ -171,4 +171,5 @@ userResult := model.UserFromModelUserName(userName).
 Оценка:
 
 До: 6.5/10
+
 После: 8.5/10
