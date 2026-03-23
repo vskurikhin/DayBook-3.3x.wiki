@@ -144,6 +144,7 @@ userResult := model.UserFromModelUserName(userName).
 * Credentials
 * Token
 * ValidTimeTokens
+
 ✔ покрытие выросло
 
 ✔ проверяются getters (хотя это немного формально)
